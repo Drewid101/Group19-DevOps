@@ -132,6 +132,10 @@ warnings also appear beside the settings in the Java source and Compose file.
 
 ## CI/CD
 
+[![Build](https://github.com/Drewid101/Group19-DevOps/actions/workflows/main.yml/badge.svg)](https://github.com/Drewid101/Group19-DevOps/actions)
+[![Docker Publish](https://img.shields.io/badge/GHCR-Published-blue)](https://ghcr.io)
+[![Release](https://img.shields.io/github/v/release/Drewid101/Group19-DevOps)](https://github.com/Drewid101/Group19-DevOps/releases)
+
 [The workflow](./.github/workflows/ci.yml) preserves checks for pull requests and
 pushes to `master`, `Develop`, and `Release`, with manual dispatch available.
 
