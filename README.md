@@ -58,6 +58,9 @@ when running multiple independent checkouts to avoid sharing Compose resources.
 
 ## Run the published containers
 
+[![GHCR](https://img.shields.io/badge/GHCR-Published-blue)](https://ghcr.io)
+[![Multi-Architecture](https://img.shields.io/badge/Multi--Arch-AMD64%20%7C%20ARM64-success)](https://github.com/Drewid101/Group19-DevOps)
+
 After the first successful `master` delivery and after both GHCR packages have
 been made public, use the same checkout:
 
