@@ -1,4 +1,13 @@
 # Group19-DevOps
+
+## Project Status
+
+[![Build](https://github.com/Drewid101/Group19-DevOps/actions/workflows/main.yml/badge.svg)](https://github.com/Drewid101/Group19-DevOps/actions/workflows/main.yml)
+[![Release](https://img.shields.io/github/v/release/Drewid101/Group19-DevOps)](https://github.com/Drewid101/Group19-DevOps/releases)
+[![License](https://img.shields.io/github/license/Drewid101/Group19-DevOps)](LICENSE)
+[![Java](https://img.shields.io/badge/Java-17-orange)](https://adoptium.net/)
+[![Docker](https://img.shields.io/badge/Docker-Compose-blue)](https://www.docker.com/)
+
 Created for ENU DevOps Module Assessment 1
 
 A Java 17 batch application that reads the MySQL `world` sample database and
