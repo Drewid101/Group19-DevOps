@@ -51,6 +51,13 @@ jobs:
           mvn --batch-mode --no-transfer-progress clean package
           test -s target/semApp.jar
           jar tf target/semApp.jar > /dev/null
+      - name: Upload unit test coverage to Codecov
+        uses: codecov/codecov-action@v7
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: target/site/jacoco/jacoco.xml
+          flags: UnitTests
+          fail_ci_if_error: false
       - name: Upload unit test results
         if: always()
         uses: actions/upload-artifact@v7.0.2
@@ -66,6 +73,37 @@ jobs:
           path: target/semApp.jar
           if-no-files-found: error
           retention-days: 7
+
+  integration-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Set up Java 17
+        uses: actions/setup-java@v6.1.0
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Build and start the database
+        run: |
+          docker compose build db
+          docker compose up --detach --no-build --pull never --wait db
+      - name: Run the integration tests against the real database
+        run: mvn --batch-mode --no-transfer-progress -Dtest=com.napier.sem.AppIntegrationTest test
+      - name: Upload integration test coverage to Codecov
+        uses: codecov/codecov-action@v7
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: target/site/jacoco/jacoco.xml
+          flags: IntegrationTests
+          fail_ci_if_error: false
+      - name: Show database logs on failure
+        if: failure()
+        run: docker compose logs --no-color db
+      - name: Remove the integration test database
+        if: always()
+        run: docker compose down --volumes --remove-orphans
 
   build-docker:
     if: github.event_name == 'pull_request' || github.ref != 'refs/heads/master'
