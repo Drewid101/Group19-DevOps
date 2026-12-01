@@ -1,4 +1,12 @@
 # Group19-DevOps
+
+[![Master Build](https://img.shields.io/github/actions/workflow/status/Drewid101/Group19-DevOps/ci.yml?branch=master&label=master%20build)](https://github.com/Drewid101/Group19-DevOps/actions/workflows/ci.yml?query=branch%3Amaster)
+[![Develop Build](https://img.shields.io/github/actions/workflow/status/Drewid101/Group19-DevOps/ci.yml?branch=Develop&label=develop%20build)](https://github.com/Drewid101/Group19-DevOps/actions/workflows/ci.yml?query=branch%3ADevelop)
+[![Coverage](https://codecov.io/gh/Drewid101/Group19-DevOps/branch/master/graph/badge.svg)](https://codecov.io/gh/Drewid101/Group19-DevOps)
+[![Release](https://img.shields.io/github/v/release/Drewid101/Group19-DevOps?display_name=release&label=release)](https://github.com/Drewid101/Group19-DevOps/releases/latest)
+[![License](https://img.shields.io/github/license/Drewid101/Group19-DevOps)](LICENSE)
+
+
 Created for ENU DevOps Module Assessment 1
 
 A Java 17 batch application that reads the MySQL `world` sample database and
