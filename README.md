@@ -17,6 +17,8 @@ output; local runs are copied into a separate, ignored directory.
 
 ## Generate reports locally with Docker
 
+https://img.shields.io/badge/Docker-Compose-blue](https://www.docker.com/) https://img.shields.io/badge/MySQL-8.0-blue](https://www.mysql.com/) https://img.shields.io/badge/Linux-AMD64%20%7C%20ARM64-success](https://github.com/Drewid101/Group19-DevOps)
+
 Install Docker with Docker Compose v2 or newer. You do **not** need a local JDK,
 Maven installation, or an existing JAR.
 
