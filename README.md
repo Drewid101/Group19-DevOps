@@ -16,6 +16,10 @@ output; local runs are copied into a separate, ignored directory.
 
 ## Generate reports locally with Docker
 
+[![Docker Compose](https://img.shields.io/badge/Docker-Compose-blue)](https://www.docker.com/)
+[![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1)](https://www.mysql.com/)
+[![Linux AMD64/ARM64](https://img.shields.io/badge/Linux-AMD64%20%7C%20ARM64-success)](https://github.com/Drewid101/Group19-DevOps)
+
 Install Docker with Docker Compose v2 or newer. You do **not** need a local JDK,
 Maven installation, or an existing JAR.
 
@@ -52,6 +56,9 @@ Use `docker compose --project-name <unique-name>` consistently for every command
 when running multiple independent checkouts to avoid sharing Compose resources.
 
 ## Run the published containers
+
+[![GHCR](https://img.shields.io/badge/GHCR-Published-blue)](https://ghcr.io)
+[![Multi-Architecture](https://img.shields.io/badge/Multi--Arch-AMD64%20%7C%20ARM64-success)](https://github.com/Drewid101/Group19-DevOps)
 
 After the first successful `master` delivery and after both GHCR packages have
 been made public, use the same checkout:
@@ -131,6 +138,10 @@ warnings also appear beside the settings in the Java source and Compose file.
 
 ## CI/CD
 
+[![Build Status](https://github.com/Drewid101/Group19-DevOps/actions/workflows/ci.yml/badge.svg)](https://github.com/Drewid101/Group19-DevOps/actions/workflows/ci.yml)
+[![GitHub Actions](https://img.shields.io/badge/GitHub-Actions-2088FF)](https://github.com/features/actions)
+[![Automated Release](https://img.shields.io/badge/Release-Automated-success)](https://github.com/Drewid101/Group19-DevOps/releases)
+
 [The workflow](./.github/workflows/ci.yml) preserves checks for pull requests and
 pushes to `master`, `Develop`, and `Release`, with manual dispatch available.
 
@@ -155,15 +166,15 @@ tags and release assets are not rewritten. Reports publication retains branch
 history, does not force-push, and does not delete unrelated files.
 
 The workflow uses the automatic `GITHUB_TOKEN`, with package/repository write
-permissions only in the jobs that need them. No Codecov token or personal access
-token is required. Repository/organization policy must permit GHCR publication,
-release creation, and writing the `reports` branch.
+permissions only in the jobs that need them. Coverage is uploaded to Codecov using
+the repository secret `CODECOV_TOKEN`. Repository/organization policy must permit
+GHCR publication, release creation, and writing the `reports` branch.
 
 CI uses the same fixed coursework credentials and always cleans up its own test
 containers and volumes on its isolated runner. Local instructions deliberately
 retain database volumes. Documentation-only changes skip automatic CI; committed
 report changes do **not**, because those reports are acceptance-test inputs.
 
-The development repository's full report unit-test suite and Codecov setup have
-not been imported. This repository has focused application connection tests
-and a real two-container, full-output integration check.
+Unit tests (JUnit 5) run with JaCoCo coverage in the build-jar job, and an
+integration test runs against the real database in the integration-tests job.
+Coverage is uploaded to Codecov.
