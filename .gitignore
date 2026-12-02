@@ -1,2 +1,5 @@
 target/
 .idea/
+.env
+# files created by report writer unit tests
+reports/test_*
